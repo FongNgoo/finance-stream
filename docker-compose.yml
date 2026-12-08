@@ -1,0 +1,14 @@
+services:
+  ai-service:
+    build: ./ai-service
+    ports: ["8001:8001"]
+  backend:
+    build: ./backend
+    environment:
+      AI_URL: http://ai-service:8001
+    ports: ["8000:8000"]
+    depends_on: [ai-service]
+  frontend:
+    image: nginx:alpine
+    volumes: ["./frontend:/usr/share/nginx/html:ro"]
+    ports: ["8080:80"]
